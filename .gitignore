@@ -1,0 +1,31 @@
+# Dependencies
+/node_modules
+/functions/node_modules
+
+# Build artifacts
+/dist
+/web/dist
+/functions/lib
+
+# Firebase
+.firebase
+*.log
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+
+# Local environment
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+functions/.runtimeconfig.json
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

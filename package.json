@@ -1,0 +1,33 @@
+{
+  "name": "hindi-animex",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A production-quality repository for an AI-powered financial content website.",
+  "author": "Jules",
+  "license": "MIT",
+  "workspaces": [
+    "web",
+    "functions"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=web",
+    "build": "npm run build --workspace=web",
+    "test": "npm run test --workspace=web",
+    "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
+    "format": "prettier --write .",
+    "deploy": "npm run build && firebase deploy --only functions,hosting",
+    "logs": "firebase functions:log"
+  },
+  "devDependencies": {
+    "@types/node": "^20.8.2",
+    "@vercel/node": "^3.0.7",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.45.0",
+    "eslint-config-prettier": "^9.0.0",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "eslint-plugin-react-refresh": "^0.4.3",
+    "prettier": "^3.0.0",
+    "typescript": "^5.2.2"
+  }
+}

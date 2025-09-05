@@ -1,0 +1,57 @@
+# Hindi AnimeX - Vercel Deployment Guide
+
+Follow these simple steps to deploy the Hindi AnimeX project to Vercel.
+
+## Part 1: Project Setup on Vercel
+
+1.  **Push to GitHub:**
+    *   Ensure the latest code from this repository is pushed to your own GitHub account.
+
+2.  **Create a Vercel Project:**
+    *   Go to your [Vercel Dashboard](https://vercel.com/dashboard).
+    *   Click "Add New..." > "Project".
+    *   Select your GitHub repository for Hindi AnimeX. Vercel will automatically detect that it is a Vite application.
+
+3.  **Configure Project Settings:**
+    *   Vercel's automatic detection should be sufficient. The settings should be:
+        *   **Framework Preset:** Vite
+        *   **Build Command:** `npm run build --workspace=web`
+        *   **Output Directory:** `web/dist`
+    *   You do not need to change the Root Directory.
+
+## Part 2: Add Environment Variables (Secrets)
+
+This is the most important step. You need to add your secret API keys to Vercel so the backend functions can use them.
+
+1.  **Go to your Vercel Project's Settings.**
+2.  **Navigate to "Environment Variables".**
+3.  **Add the following three secrets, one by one:**
+
+    *   **Variable 1:**
+        *   **Name:** `OPENAI_API_KEY`
+        *   **Value:** `YOUR_OPENAI_API_KEY_HERE` (Paste your actual key)
+
+    *   **Variable 2:**
+        *   **Name:** `ALPHA_VANTAGE_KEY`
+        *   **Value:** `YOUR_ALPHA_VANTAGE_KEY_HERE` (Paste your actual key)
+
+    *   **Variable 3:**
+        *   **Name:** `ADMIN_HEALTH_TOKEN`
+        *   **Value:** `YOUR_SECURE_RANDOM_TOKEN_HERE` (Create a long, random, and secret token)
+
+    *Ensure you add these for all environments (Production, Preview, and Development).*
+
+## Part 3: Deploy
+
+1.  **Trigger a Deployment:**
+    *   Navigate to the "Deployments" tab in your Vercel project.
+    *   Trigger a new deployment for the `main` branch.
+    *   Vercel will build the frontend and the API functions and deploy them.
+
+## Part 4: Domain Setup (Optional)
+
+1.  **Go to your Vercel Project's Settings.**
+2.  **Navigate to "Domains".**
+3.  **Add your custom domain** (e.g., `hindi-animex.top`) and follow Vercel's instructions to update your DNS records.
+
+That's it! Your site will be live and fully functional. Every future push to the `main` branch will automatically trigger a new deployment.
